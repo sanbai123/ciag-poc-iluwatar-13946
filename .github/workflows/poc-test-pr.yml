@@ -1,0 +1,11 @@
+name: PoC control pull_request test
+on:
+  pull_request:
+    branches: [ master ]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo control-pr-ok
