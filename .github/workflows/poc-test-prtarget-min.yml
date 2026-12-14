@@ -1,0 +1,7 @@
+name: PoC minimal pull_request_target
+on: pull_request_target
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo min-pull-request-target-ok
