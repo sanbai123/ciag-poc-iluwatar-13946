@@ -1,0 +1,22 @@
+# PoC mirror of the template-injection from
+# iluwatar/java-design-patterns .github/workflows/maven-pr-builder.yml line 74:
+#   run: ... -Dsonar.pullrequest.branch=${{ github.head_ref }} ...
+# The attacker-controlled PR branch name is interpolated directly into a run
+# block of a pull_request_target workflow. Harmless PoC: branch name carries
+# ";echo POC-VERIFIED;#" (spaces via ${IFS}) to prove shell injection.
+name: PoC F0002 template injection
+on:
+  pull_request_target:
+    branches: [ master ]
+    types: [ opened, reopened, synchronize ]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  build-and-analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build with Maven and run SonarQube analysis (PoC, harmless echo)
+        run: echo "simulated mvn sonar analysis" -Dsonar.host.url=https://sonarcloud.io -Dsonar.pullrequest.branch=${{ github.head_ref }} -Dsonar.pullrequest.base=${{ github.base_ref }} -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

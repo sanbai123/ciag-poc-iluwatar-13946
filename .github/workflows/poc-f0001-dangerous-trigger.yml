@@ -1,0 +1,22 @@
+# PoC mirror of the pull_request_target "dangerous-triggers" pattern from
+# iluwatar/java-design-patterns .github/workflows/maven-pr-builder.yml (line 29-32).
+# Harmless proof: shows that an attacker-controlled head_ref flows into a run
+# block executing in the BASE repository context (privileged token available),
+# which is what makes pull_request_target insecure.
+name: PoC F0001 dangerous trigger probe
+on:
+  pull_request_target:
+    branches: [ master ]
+    types: [ opened, reopened, synchronize ]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show attacker-controlled context in base-repo run
+        run: |
+          echo "PoC: pull_request_target fired in base repo context"
+          echo "PoC: attacker-controlled head_ref = $GITHUB_HEAD_REF"
+          echo "PoC: attacker-controlled head_sha = $GITHUB_SHA"
+          echo POC-VERIFIED >&2
